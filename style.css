@@ -3,12 +3,15 @@
    色を変えるときは :root の値だけ変えればOK
    ========================================================= */
 :root{
-  --bg:#FAF8F2;        /* アイボリー */
-  --beige:#E9DFD0;     /* ライトベージュ */
-  --gold:#C5A568;      /* シャンパンゴールド */
-  --ink:#403B36;       /* ダークブラウン */
-  --sub:#7A7268;
-  --line:#E3D9C8;
+  --bg:#FFFFFF;        /* 白 */
+  --beige:#EAF6F6;     /* ごく薄いターコイズ（サブ背景） */
+  --tq:#0E8A90;        /* ターコイズ（メイン） */
+  --tq-deep:#075A60;   /* 深いターコイズ */
+  --tq-light:#3FC1C6;  /* 明るいターコイズ */
+  --gold:#C9A24A;      /* ゴールド */
+  --ink:#24292B;       /* 文字 */
+  --sub:#4E5759;
+  --line:#D5E6E6;
   --rainbow:linear-gradient(90deg,#d9534f,#ef8a7c,#ee9b3b,#d4a537,#f1d24a,#a6a33a,#4fae7a,#2bb5b8,#4a95dc,#3550b0,#8a5cc7,#c8458f);
   --serif:"Zen Old Mincho","Hiragino Mincho ProN","Yu Mincho",serif;
   --sans:"Noto Sans JP","Hiragino Sans",sans-serif;
@@ -120,7 +123,7 @@ a:focus-visible,.btn:focus-visible{outline:2px solid var(--gold);outline-offset:
 .m-item{display:grid;grid-template-columns:minmax(0,1fr);gap:32px;align-items:center;margin-bottom:80px}
 .m-visual{display:grid;place-items:center;max-width:380px;width:100%;margin:0 auto}
 .m-visual img{border-radius:50%;box-shadow:0 20px 48px rgba(64,59,54,.12)}
-.m-photo{border-radius:20px!important;aspect-ratio:1020/865;object-fit:cover}
+.m-photo{border-radius:20px!important;width:100%;height:auto;aspect-ratio:1020/865;object-fit:cover}
 .pick-img.photo{padding:0;min-height:0;background:none}
 .pick-img.photo .bgfol{display:none}
 .pick-img.photo img{width:100%;border-radius:20px}
@@ -242,3 +245,126 @@ h1,h2,h3{font-weight:500;font-feature-settings:"palt" 1}
 
 /* PHILOSOPHY の本文は明朝で、読み物らしく */
 .phil-text p{font-family:var(--serif);font-size:16px;line-height:2.3;letter-spacing:.1em}
+
+/* =========================================================
+   テーマカラー版（ターコイズ × ゴールド）
+   ========================================================= */
+body{font-size:16px;line-height:1.95;letter-spacing:.04em;color:var(--ink)}
+p{color:inherit}
+.pick-body p,.m-body p,.journal p,.contact p,.story p{color:var(--sub)}
+.en{color:var(--tq);font-weight:400}
+.en::after,.contact .en::before,.journal .en::before{background:var(--gold);opacity:1}
+.sec-head{border-bottom-color:var(--gold)}
+.strong{color:var(--tq-deep)}
+
+/* ナビ */
+.nav{background:color-mix(in srgb,#fff 90%,transparent)}
+.logo{color:var(--tq-deep)}
+.nav nav a{color:var(--ink)}
+.nav nav a:hover{color:var(--tq)}
+
+/* ---------- ファーストビュー：ターコイズの面に金の線 ---------- */
+.hero{position:relative;display:grid;grid-template-columns:minmax(0,1fr);align-items:center;min-height:88svh;padding:96px 0 64px;
+  background:radial-gradient(circle at 75% 40%,#22AEB3 0%,var(--tq) 45%,var(--tq-deep) 100%);color:#fff;overflow:hidden;max-width:none}
+.hero-art{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none}
+.hero-fol{position:relative;width:min(120vw,760px);height:min(120vw,760px);left:auto;top:auto;color:var(--gold);opacity:.55;animation:turn 240s linear infinite}
+.ring{position:absolute;width:min(112vw,700px);aspect-ratio:1;animation:turn 300s linear infinite reverse}
+.ring i{position:absolute;left:50%;top:50%;width:12px;height:12px;margin:-6px;border-radius:50%;
+  transform:rotate(calc(var(--n) * 30deg)) translateY(calc(min(56vw,350px) * -1))}
+.ring i:nth-child(1){--n:0;background:#d9534f}.ring i:nth-child(2){--n:1;background:#ef8a7c}.ring i:nth-child(3){--n:2;background:#ee9b3b}.ring i:nth-child(4){--n:3;background:#d4a537}.ring i:nth-child(5){--n:4;background:#f1d24a}.ring i:nth-child(6){--n:5;background:#a6a33a}.ring i:nth-child(7){--n:6;background:#4fae7a}.ring i:nth-child(8){--n:7;background:#2bb5b8}.ring i:nth-child(9){--n:8;background:#4a95dc}.ring i:nth-child(10){--n:9;background:#3550b0}.ring i:nth-child(11){--n:10;background:#8a5cc7}.ring i:nth-child(12){--n:11;background:#c8458f}
+.hero-text{position:relative;z-index:2;text-align:center;padding:0 24px}
+.hero .eyebrow{color:#fff}
+.hero .eyebrow span{color:#D9F1F1}
+.hero h1{color:#fff;font-size:clamp(38px,10vw,64px);text-shadow:0 2px 24px rgba(7,90,96,.45)}
+.hero .sub{color:#F2FBFB;font-size:15.5px}
+.hero .script{color:var(--gold);filter:brightness(1.25)}
+.hero .name{color:#fff}
+@media(min-width:900px){
+  .hero{grid-template-columns:1fr 1fr;padding:120px 6vw 80px}
+  .hero-art{left:40%}
+  .hero-text{padding:0;text-align:left}
+}
+
+/* ---------- PICK UP（見出しなし） ---------- */
+.pickup{padding-top:88px}
+.pick-img{background:var(--beige)}
+.pick-img .bgfol{color:var(--tq);opacity:.14}
+.pick-body .tag{color:var(--tq)}
+.pick-body .tag::before{background:var(--gold)}
+.pick-body h3{color:var(--ink)}
+
+/* ボタン：ターコイズ、ふれると金 */
+.btn{border-color:var(--tq);color:var(--tq-deep)}
+.btn:hover{background:var(--tq);color:#fff}
+.btn.gold{background:var(--tq);border-color:var(--tq);color:#fff}
+.btn.gold:hover{background:var(--gold);border-color:var(--gold);color:#fff}
+.tlink{border-bottom-color:var(--gold);color:var(--tq-deep);font-weight:500}
+.tlink::after{background:var(--gold)}
+
+/* ---------- PHILOSOPHY：深いターコイズの面 ---------- */
+.philosophy{background:var(--tq-deep);color:#fff}
+.philosophy .en{color:var(--gold)}
+.phil-text p{color:#EAF7F7}
+.phil-text .strong{color:var(--gold)}
+.phil-fol{color:var(--gold);opacity:.9}
+.phil-light{background:radial-gradient(circle,rgba(63,193,198,.55) 0%,rgba(63,193,198,.15) 45%,transparent 70%)}
+
+/* ---------- METHOD ---------- */
+.method{background:var(--beige)}
+.m-catch{color:var(--gold);font-weight:500}
+.m-body h3{color:var(--tq-deep)}
+
+/* ---------- ABOUT ---------- */
+.about-body h2{color:var(--tq-deep)}
+.about-photo::before{border-color:var(--gold)}
+.facts{border-color:var(--gold)}
+.facts b{color:var(--tq)}
+.c-head{color:var(--tq)}
+.career li::before{background:var(--gold)}
+
+/* ---------- JOURNAL ---------- */
+.journal-box{background:var(--beige)}
+.j-fol{color:var(--tq);opacity:.15}
+.journal h2{color:var(--tq-deep)}
+
+/* ---------- CONTACT：ターコイズの帯 ---------- */
+.contact{background:var(--tq);color:#fff}
+.contact h2{color:#fff}
+.contact .en{color:#fff}
+.contact p{color:#EAF7F7}
+.contact .btn.gold{background:#fff;border-color:#fff;color:var(--tq-deep)}
+.contact .btn.gold:hover{background:var(--gold);border-color:var(--gold);color:#fff}
+
+/* ---------- FOOTER ---------- */
+.footer{background:#063F44;color:#DDF1F1}
+.f-name{color:#B9DCDC}
+.f-links a{color:#fff}
+.f-links a:hover{color:var(--gold)}
+.copy{color:#8FBFC0}
+
+/* 天体色数図 */
+.pick-img.chart{background:#fff;border:1px solid var(--line)}
+.pick-img.chart .bgfol{display:none}
+.pick-img.chart img{width:min(100%,440px)}
+.m-visual img.chart{border-radius:0!important;box-shadow:none;width:100%;height:auto}
+
+/* 背景写真があるとき（写真＋ターコイズを重ねる） */
+.hero.has-photo{background:linear-gradient(160deg,rgba(7,90,96,.82),rgba(14,138,144,.55) 55%,rgba(7,90,96,.85)),var(--photo) center/cover}
+.philosophy.has-photo{background:linear-gradient(rgba(7,90,96,.88),rgba(7,90,96,.88)),var(--photo) center/cover}
+.contact.has-photo h2,.contact.has-photo p{text-shadow:0 2px 14px rgba(4,50,54,.6)}
+.contact.has-photo{background:linear-gradient(rgba(14,138,144,.82),rgba(7,90,96,.86)),var(--photo) center/cover}
+
+/* 写真を重ねたときの調整 */
+.hero.has-photo{background:linear-gradient(165deg,rgba(7,90,96,.62) 0%,rgba(14,138,144,.28) 45%,rgba(7,70,76,.72) 100%),var(--photo) center 35%/cover}
+.hero.has-photo .hero-fol{opacity:.38}
+.hero.has-photo h1,.hero.has-photo .sub,.hero.has-photo .eyebrow,.hero.has-photo .name{text-shadow:0 2px 18px rgba(4,50,54,.55)}
+.method.has-photo{background:linear-gradient(rgba(234,246,246,.93),rgba(234,246,246,.93)),var(--photo) center/cover}
+.philosophy.has-photo{background:linear-gradient(110deg,rgba(7,90,96,.92) 0%,rgba(7,90,96,.72) 50%,rgba(7,90,96,.38) 100%),var(--photo) center/cover}
+.journal-box.has-photo{background:linear-gradient(rgba(255,255,255,.80),rgba(255,255,255,.80)),var(--photo) left center/cover}
+.journal-box.has-photo .j-fol{opacity:.1}
+.contact.has-photo h2,.contact.has-photo p{text-shadow:0 2px 14px rgba(4,50,54,.6)}
+.contact.has-photo{background:linear-gradient(rgba(7,90,96,.38),rgba(7,90,96,.55)),var(--photo) center/cover}
+.about-photo img{object-position:40% 30%}
+@media(min-width:900px){.about-photo img{object-position:41% 40%}}
+
+@media(min-width:900px){.hero.has-photo{background:linear-gradient(100deg,rgba(6,70,76,.86) 0%,rgba(7,90,96,.62) 38%,rgba(14,138,144,.25) 70%,rgba(7,70,76,.5) 100%),var(--photo) center 35%/cover}}
