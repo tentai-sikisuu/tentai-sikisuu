@@ -1,0 +1,190 @@
+/* =========================================================
+   日高愛子 OFFICIAL WEBSITE
+   色を変えるときは :root の値だけ変えればOK
+   ========================================================= */
+:root{
+  --bg:#FAF8F2;        /* アイボリー */
+  --beige:#E9DFD0;     /* ライトベージュ */
+  --gold:#C5A568;      /* シャンパンゴールド */
+  --ink:#403B36;       /* ダークブラウン */
+  --sub:#7A7268;
+  --line:#E3D9C8;
+  --rainbow:linear-gradient(90deg,#d9534f,#ef8a7c,#ee9b3b,#d4a537,#f1d24a,#a6a33a,#4fae7a,#2bb5b8,#4a95dc,#3550b0,#8a5cc7,#c8458f);
+  --serif:"Shippori Mincho","Hiragino Mincho ProN","Yu Mincho",serif;
+  --sans:"Zen Kaku Gothic New","Hiragino Sans","Noto Sans JP",sans-serif;
+  --en:"Cormorant Garamond",serif;
+}
+*{box-sizing:border-box;min-width:0}
+html{overflow-x:clip;scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:15.5px/2 var(--sans);letter-spacing:.04em;overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:var(--serif);font-weight:500;letter-spacing:.08em;line-height:1.55;margin:0}
+p{margin:0 0 1.3em}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+.en{font-family:var(--en);font-style:italic;font-size:20px;color:var(--gold);letter-spacing:.06em;margin:0 0 6px}
+.sp{display:inline}
+@media(min-width:760px){.sp{display:none}}
+.strong{font-family:var(--serif);font-size:1.12em;letter-spacing:.1em}
+.rainbow{height:2px;background:var(--rainbow);opacity:.85;border-radius:2px}
+section{padding:96px 0;position:relative}
+@media(min-width:900px){section{padding:136px 0}}
+.sec-head{text-align:center;margin-bottom:56px}
+.sec-head h2{font-size:clamp(24px,4.4vw,32px)}
+
+/* ふわっと表示 */
+.fade{opacity:0;transform:translateY(18px);transition:opacity 1s ease,transform 1s ease}
+.fade.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.fade{opacity:1;transform:none}html{scroll-behavior:auto}}
+
+/* ---------- ナビ ---------- */
+.nav{position:fixed;inset:0 0 auto;z-index:20;display:flex;align-items:center;justify-content:space-between;padding:14px 22px;
+  background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid transparent;transition:border-color .4s}
+.nav.scrolled{border-bottom-color:var(--line)}
+.logo{font-family:var(--en);font-size:19px;letter-spacing:.22em;text-decoration:none}
+.nav nav{display:none;gap:28px}
+.nav nav a{font-family:var(--en);font-size:15px;letter-spacing:.16em;text-decoration:none;color:var(--sub);transition:color .3s}
+.nav nav a:hover{color:var(--ink)}
+@media(min-width:900px){.nav nav{display:flex}}
+a:focus-visible,.btn:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+
+/* ---------- 01 ファーストビュー ---------- */
+.hero{padding:64px 0 56px;display:grid;grid-template-columns:minmax(0,1fr);overflow:hidden}
+.hero-photo{position:relative;margin:0 auto;width:min(100%,560px);padding:0 18px}
+.hero-photo img{position:relative;z-index:2;width:100%;height:min(58svh,520px);object-fit:cover;object-position:50% 30%;border-radius:999px 999px 18px 18px}
+.hero-fol{position:absolute;z-index:1;width:150%;height:150%;left:-25%;top:-14%;color:var(--gold);opacity:.35;animation:turn 200s linear infinite}
+.prism{position:absolute;z-index:3;inset:auto -10% 8% 40%;height:38%;background:var(--rainbow);filter:blur(36px);opacity:.28;mix-blend-mode:multiply;transform:rotate(-18deg);pointer-events:none}
+@keyframes turn{to{transform:rotate(360deg)}}
+.hero-text{text-align:center;padding:28px 24px 0}
+.eyebrow{font-family:var(--en);font-size:15px;letter-spacing:.32em;line-height:1.7;margin:0 0 14px}
+.eyebrow span{font-size:12px;letter-spacing:.42em;color:var(--sub)}
+.hero h1{font-size:clamp(34px,9vw,60px);line-height:1.4;letter-spacing:.12em}
+.hero .sub{margin:18px 0 0;font-size:14.5px;line-height:2.1;color:var(--sub)}
+.script{font-family:var(--en);font-style:italic;font-size:24px;color:var(--gold);margin:16px 0 10px}
+.hero .rainbow{width:72px;margin:0 auto}
+.name{font-family:var(--serif);letter-spacing:.4em;margin:14px 0 0;font-size:15px}
+@media(min-width:900px){
+  .hero{grid-template-columns:1fr 1fr;align-items:center;max-width:1240px;margin:0 auto;padding:120px 40px 80px;min-height:100svh}
+  .hero-text{order:-1;text-align:left;padding:0 0 0 4vw}
+  .hero .rainbow{margin:0}
+  .hero-photo img{height:min(78svh,700px)}
+}
+
+/* ---------- 02 PICK UP ---------- */
+.pickup{background:#fff}
+.pick-list{display:grid;grid-template-columns:minmax(0,1fr);gap:72px}
+.pick{display:grid;grid-template-columns:minmax(0,1fr);gap:28px;align-items:center}
+.pick-img{position:relative;display:grid;place-items:center;min-height:240px;padding:28px;background:var(--bg);border-radius:20px;overflow:hidden}
+.pick-img .bgfol{position:absolute;width:120%;height:120%;color:var(--gold);opacity:.18}
+.pick-img img{position:relative;z-index:1}
+.pick-img.circle img{width:min(78%,300px);border-radius:50%;box-shadow:0 18px 40px rgba(64,59,54,.12)}
+.pick-img.book{padding:32px 20px 22px}
+.pick-img.book .main{width:min(58%,240px);border-radius:6px;box-shadow:0 22px 44px rgba(64,59,54,.22);transform:rotate(-3deg)}
+.pick-img.book .chara{width:min(92%,420px);margin-top:18px;image-rendering:pixelated}
+.pick-img.ray{background:var(--bg)}
+.pick-img.ray::before{content:"";position:absolute;inset:30% -20%;background:var(--rainbow);filter:blur(40px);opacity:.35;transform:rotate(-14deg)}
+.pick-img.ray .bgfol{position:relative;z-index:1;width:min(62%,280px);height:auto;aspect-ratio:1;opacity:.75}
+.pick-body .tag{display:inline-flex;align-items:center;gap:10px;font-size:13px;letter-spacing:.14em;color:var(--sub);margin:0 0 12px}
+.pick-body .tag::before{content:"";width:28px;height:1px;background:var(--gold)}
+.pick-body h3{font-size:clamp(21px,4.6vw,27px);margin-bottom:18px}
+.pick-body p{color:var(--sub);font-size:15px}
+.pending{font-size:13.5px;color:var(--sub);border-top:1px solid var(--line);padding-top:14px}
+@media(min-width:900px){
+  .pick{grid-template-columns:1fr 1fr;gap:64px}
+  .pick:nth-child(even) .pick-img{order:2}
+  .pick-img{min-height:400px}
+}
+
+/* ボタン */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:14px;min-height:54px;padding:12px 32px;border:1px solid var(--ink);border-radius:999px;
+  text-decoration:none;font-size:14.5px;letter-spacing:.12em;background:transparent;transition:background .35s,color .35s}
+.btn::after{content:"→";font-family:var(--en);transition:transform .35s}
+.btn:hover{background:var(--ink);color:var(--bg)}
+.btn:hover::after{transform:translateX(4px)}
+.btn.gold{border-color:var(--gold);background:var(--gold);color:#fff}
+.btn.gold:hover{background:var(--ink);border-color:var(--ink)}
+
+/* ---------- 03 PHILOSOPHY ---------- */
+.philosophy{background:var(--beige);overflow:hidden}
+.phil-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:48px;align-items:center}
+.phil-visual{position:relative;display:grid;place-items:center;aspect-ratio:1;max-width:440px;width:100%;margin:0 auto}
+.phil-fol{width:100%;height:100%;color:var(--gold);animation:turn 260s linear infinite reverse}
+.phil-light{position:absolute;inset:32%;border-radius:50%;background:radial-gradient(circle,#fff 0%,rgba(255,255,255,.6) 40%,transparent 70%)}
+.phil-visual::after{content:"";position:absolute;left:50%;top:50%;width:120%;height:2px;background:var(--rainbow);transform:translate(-50%,-50%) rotate(-24deg);filter:blur(1px);opacity:.55}
+.phil-visual img{width:100%;height:100%;object-fit:cover;border-radius:50%}
+.phil-text h2{font-size:clamp(28px,6vw,42px);line-height:1.6;margin:0 0 36px}
+.phil-text p{font-size:15.5px}
+@media(min-width:900px){.phil-grid{grid-template-columns:1fr 1fr;gap:80px}}
+
+/* ---------- 04 METHOD ---------- */
+.m-item{display:grid;grid-template-columns:minmax(0,1fr);gap:32px;align-items:center;margin-bottom:80px}
+.m-visual{display:grid;place-items:center;max-width:380px;width:100%;margin:0 auto}
+.m-visual img{border-radius:50%;box-shadow:0 20px 48px rgba(64,59,54,.12)}
+.m-photo{border-radius:20px!important;aspect-ratio:1020/865;object-fit:cover}
+.pick-img.photo{padding:0;min-height:0;background:none}
+.pick-img.photo .bgfol{display:none}
+.pick-img.photo img{width:100%;border-radius:20px}
+.c-head{font-size:15px;letter-spacing:.2em;color:var(--gold);margin:28px 0 10px}
+.prism-box{position:relative;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 50% 40%,#fff,var(--beige) 75%);overflow:hidden}
+.prism-box svg{width:76%;height:76%;color:var(--gold);opacity:.65}
+.pb-ray{position:absolute;inset:44% -10%;background:var(--rainbow);filter:blur(22px);opacity:.45;transform:rotate(-20deg)}
+.m-num{font-family:var(--en);font-size:44px;line-height:1;color:var(--gold);margin:0 0 6px}
+.m-body h3{font-size:clamp(26px,5vw,34px)}
+.m-body h3 sup{font-size:.4em;vertical-align:top}
+.m-catch{font-family:var(--serif);font-size:17px;color:var(--gold);letter-spacing:.14em;margin:4px 0 22px}
+.m-body p{color:var(--sub)}
+.dots{display:flex;gap:7px;margin:6px 0 26px}
+.dots i{width:9px;height:9px;border-radius:50%}
+.dots i:nth-child(1){background:#d9534f}.dots i:nth-child(2){background:#ef8a7c}.dots i:nth-child(3){background:#ee9b3b}.dots i:nth-child(4){background:#d4a537}.dots i:nth-child(5){background:#f1d24a}.dots i:nth-child(6){background:#a6a33a}.dots i:nth-child(7){background:#4fae7a}.dots i:nth-child(8){background:#2bb5b8}.dots i:nth-child(9){background:#4a95dc}.dots i:nth-child(10){background:#3550b0}.dots i:nth-child(11){background:#8a5cc7}.dots i:nth-child(12){background:#c8458f}
+.links{display:flex;flex-wrap:wrap;gap:10px 26px}
+.tlink{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-size:14.5px;text-decoration:none;border-bottom:1px solid var(--gold);letter-spacing:.08em}
+.tlink::after{content:"→";font-family:var(--en);color:var(--gold)}
+.m-note{text-align:center;font-size:12.5px;color:var(--sub);margin:0}
+@media(min-width:900px){.m-item{grid-template-columns:1fr 1.1fr;gap:80px}.m-item.rev .m-visual{order:2}}
+
+/* ---------- 05 ABOUT ---------- */
+.about{background:#fff}
+.about-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:44px}
+.about-photo{margin:0;position:relative}
+.about-photo img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 25%;border-radius:18px}
+.about-photo::before{content:"";position:absolute;inset:16px -12px -12px 16px;border:1px solid var(--gold);border-radius:18px;z-index:-1}
+.base{font-size:13px;color:var(--sub);letter-spacing:.14em;margin:-14px 0 28px}
+.about-body h2{font-size:clamp(28px,5vw,36px);margin-bottom:28px}
+.about-body h2 span{display:block;font-family:var(--en);font-size:16px;letter-spacing:.3em;color:var(--sub)}
+.story p{font-size:15px}
+.facts{list-style:none;padding:0;margin:36px 0 28px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.facts li{letter-spacing:0;white-space:nowrap;padding:20px 4px;text-align:center;border-right:1px solid var(--line)}
+.facts li:last-child{border-right:0}
+.facts b{font-family:var(--en);font-weight:500;font-size:clamp(19px,5vw,38px);white-space:nowrap;line-height:1;color:var(--gold)}
+.facts span{font-size:12px;margin-left:2px}
+.facts em{white-space:normal;display:block;font-style:normal;font-size:11.5px;line-height:1.6;color:var(--sub);margin-top:8px}
+.career{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.career li{font-size:14.5px;line-height:1.8;padding-left:22px;position:relative}
+.career li::before{content:"";position:absolute;left:0;top:.95em;width:12px;height:1px;background:var(--gold)}
+@media(min-width:900px){.about-grid{grid-template-columns:.85fr 1fr;gap:88px;align-items:start}.about-photo{position:sticky;top:110px}}
+
+/* ---------- 06 JOURNAL ---------- */
+.journal{padding-top:0;background:#fff}
+.journal-box{position:relative;overflow:hidden;text-align:center;padding:72px 24px;border-radius:28px;background:var(--bg)}
+.j-fol{position:absolute;width:520px;height:520px;left:50%;top:50%;transform:translate(-50%,-50%);color:var(--gold);opacity:.16;pointer-events:none}
+.journal-box>*:not(.j-fol){position:relative}
+.journal h2{font-size:clamp(21px,5.2vw,32px);margin:0 0 20px}
+.journal p{color:var(--sub)}
+.sns{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:10px}
+.sns .btn{min-width:150px}
+.soon{font-size:13px;color:var(--sub)}
+
+/* ---------- 07 CONTACT ---------- */
+.contact{text-align:center}
+.contact h2{font-size:clamp(24px,4.6vw,30px);margin-bottom:18px}
+.contact p{color:var(--sub)}
+
+/* ---------- 08 FOOTER ---------- */
+.footer{background:var(--ink);color:#E9DFD0;text-align:center;padding:0 24px 40px}
+.footer .rainbow{margin:0 -24px 56px;height:3px;border-radius:0}
+.f-logo{font-family:var(--en);font-size:26px;letter-spacing:.3em;margin:0}
+.f-name{font-size:13px;letter-spacing:.2em;margin:6px 0 28px;color:#C9BEAD}
+.f-links{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 22px;margin-bottom:32px}
+.f-links a{font-size:13px;text-decoration:none;color:#E9DFD0;min-height:44px;display:inline-flex;align-items:center}
+.f-links a:hover{color:var(--gold)}
+.copy{font-family:var(--en);font-size:13px;letter-spacing:.2em;color:#9F9586;margin:0}
